@@ -16,7 +16,7 @@ const movies = [
         genre : "action",
         year : 2008,
         duration : 2.32,
-        img : "img/dark-knight.webp",
+        img : "img/the-dark-knight.webp",
         url: "https://www.imdb.com/title/tt0468569/"
     },
     {
@@ -48,23 +48,77 @@ const movies = [
         duration : 2.15,
         img : "img/it.webp",
         url: "https://www.imdb.com/title/tt1396484/"
-    }
+    },
+
+    {
+  id: 6,
+  title: "The Hangover",
+  genre: "comedy",
+  year: 2009,
+  duration: 1.4,
+  img: "img/the-hangover.webp",
+  url: "https://www.imdb.com/title/tt1119646/"
+},
+{
+  id: 7,
+  title: "The Conjuring",
+  genre: "horror",
+  year: 2013,
+  duration: 1.52,
+  img: "img/the-conjuring.webp",
+  url: "https://www.imdb.com/title/tt1457767/"
+},
+{
+  id: 8,
+  title: "Interstellar",
+  genre: "science-fiction",
+  year: 2014,
+  duration: 2.55,
+  img: "img/interstellar.jpg",
+  url: "https://www.imdb.com/title/tt0816692/"
+},
+{
+  id: 9,
+  title: "The Matrix",
+  genre: "science-fiction",
+  year: 1999,
+  duration: 3.02,
+  img: "img/the-matrix.webp",
+  url: "https://www.imdb.com/title/tt0133093/"
+},
+{
+  id: 10,
+  title: "Pulp Fiction",
+  genre: "drama",
+  year: 1994,
+  duration: 1.39,
+  img: "img/pulp-fiction.webp",
+  url: "https://www.imdb.com/title/tt0110912/"
+}
 ];
 
 
 const moviesContainer = document.querySelector("#movies-container");
 
+function displayMovies(movielist) {
 moviesContainer.innerHTML += "";
 movies.forEach((item) => {
     moviesContainer.innerHTML += `
         <article>
         <h2>${item.title}</h2>
-        <p>Genre: ${item.genre}</p>
-        <p>Year: ${item.year}</p>
-        <p>Duration: ${item.duration} hours</p>
-        <img src="${item.img}" alt="${item.title}">
-        <a href="${item.url}" target="_blank">View on IMDb</a>
-        </article>`
+        <li> ${item.genre}</li>
+        <li> ${item.year}</li>
+        <li> ${item.duration} hours</li>
+         <figure>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"><img src="${item.img}" alt="${item.title}"></a>
+            <figcaption>${item.title}</figcaption>
+        </figure>
+        </article>
+       
+        `;
+        
 });
+}
 
 displayMovies(movies);
+
